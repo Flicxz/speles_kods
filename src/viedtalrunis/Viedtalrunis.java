@@ -63,7 +63,7 @@ public class Viedtalrunis {
 							"Jautājums", JOptionPane.QUESTION_MESSAGE, null, atbilde, atbilde[0]);
 					boolean multi = (Arrays.asList(atbilde).indexOf(izvelne) == 0);
 					
-					lietotnes[lietIndekss] = new Spele(nosaukums, izstradatajs, izmers, cena, cels, zanrs, multi);
+					lietotnes[lietIndekss] = new Spele(nosaukums, izstradatajs, izmers, cena, cels);
 					lietIndekss++;
 					JOptionPane.showMessageDialog(null, "Instalēta spēle!", "Paziņojums", JOptionPane.INFORMATION_MESSAGE);
 					
@@ -115,9 +115,7 @@ public class Viedtalrunis {
 				
 				int idx = Arrays.asList(nosaukumuSaraksts).indexOf(izveletaLiet);
 				
-				if(lietotnes[idx] instanceof Spele) {
-					((Spele) lietotnes[idx]).izietLimeni();
-				} else if(lietotnes[idx] instanceof SazinasLietotne) {
+				if(lietotnes[idx] instanceof SazinasLietotne) {
 					String[] opcijas = {"Sūtīt ziņu", "Veikt videozvanu"};
 					String opcija = (String) JOptionPane.showInputDialog(null, "Izvēlies darbību:", 
 							"Saziņa", JOptionPane.QUESTION_MESSAGE, null, opcijas, opcijas[0]);
