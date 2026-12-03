@@ -58,10 +58,6 @@ public class Viedtalrunis {
 					mape = "imgSpeles";
 					cels = Metodes.izveletiesBildi(mape);
 					
-					String zanrs = JOptionPane.showInputDialog("Norādi spēles žanru:");
-					izvelne = (String) JOptionPane.showInputDialog(null, "Vai ir daudzspēlētāju režīms?", 
-							"Jautājums", JOptionPane.QUESTION_MESSAGE, null, atbilde, atbilde[0]);
-					boolean multi = (Arrays.asList(atbilde).indexOf(izvelne) == 0);
 					
 					lietotnes[lietIndekss] = new Spele(nosaukums, izstradatajs, izmers, cena, cels);
 					lietIndekss++;
@@ -115,15 +111,30 @@ public class Viedtalrunis {
 				
 				int idx = Arrays.asList(nosaukumuSaraksts).indexOf(izveletaLiet);
 				
-				if(lietotnes[idx] instanceof SazinasLietotne) {
+				if (lietotnes[idx] instanceof SazinasLietotne) {
 					String[] opcijas = {"Sūtīt ziņu", "Veikt videozvanu"};
-					String opcija = (String) JOptionPane.showInputDialog(null, "Izvēlies darbību:", 
+					String opcija = (String) JOptionPane.showInputDialog(null, "Izvēlies darbību:",
 							"Saziņa", JOptionPane.QUESTION_MESSAGE, null, opcijas, opcijas[0]);
-					if("Sūtīt ziņu".equals(opcija)) {
-						String zina = JOptionPane.showInputDialog("Ievadi ziņas tekstu:");
-						if(zina != null) ((SazinasLietotne) lietotnes[idx]).sutitZinu(zina);
-					} else if("Veikt videozvanu".equals(opcija)) {
-						((SazinasLietotne) lietotnes[idx]).veiktVideoZvanu();
+					if (opcija != null) {
+						if ("Sūtīt ziņu".equals(opcija)) {
+							String zina = JOptionPane.showInputDialog("Ievadi ziņas tekstu:");
+							if (zina != null) ((SazinasLietotne) lietotnes[idx]).sutitZinu(zina);
+						} else if ("Veikt videozvanu".equals(opcija)) {
+							((SazinasLietotne) lietotnes[idx]).veiktVideoZvanu();
+						}
+					}
+				} else if (lietotnes[idx] instanceof Spele) {
+					String[] opcijas = {"Spēlēt spēli", "Atjaunināt"};
+					String opcija = (String) JOptionPane.showInputDialog(null, "Izvēlies darbību:",
+							"Spēle", JOptionPane.QUESTION_MESSAGE, null, opcijas, opcijas[0]);
+					if (opcija != null) {
+						if ("Spēlēt spēli".equals(opcija)) {
+							((Spele) lietotnes[idx]).palaist();
+						} else if ("Atjaunināt".equals(opcija)) {
+							double mb = Double.parseDouble(JOptionPane.showInputDialog("Cik MB pievienot atjauninājumam?"));
+							((Lietotne) lietotnes[idx]).atjauninat(mb);
+							JOptionPane.showMessageDialog(null, "Lietotne atjaunināta!");
+						}
 					}
 				} else {
 					double mb = Double.parseDouble(JOptionPane.showInputDialog("Cik MB pievienot atjauninājumam?"));
